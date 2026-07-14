@@ -58,7 +58,10 @@ class AppServer {
 
     setupMiddleware() {
         // CORS
-        this.app.use(cors());
+        this.app.use(cors({
+            origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+            credentials: true
+        }));
 
         // JSON parser
         this.app.use(express.json());
@@ -85,6 +88,7 @@ class AppServer {
         this.app.use('/api/auth/exhibitor', require('./routes/exhibitorAuth'));
         this.app.use('/api/auth', require('./routes/auth'));
         this.app.use('/api/exhibitorDashboard', require('./routes/exhibitorDashboard'));
+        this.app.use('/api/upload', require('./routes/upload'));
         // Add more routes as needed
     }
 
