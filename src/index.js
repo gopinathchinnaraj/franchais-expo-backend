@@ -81,8 +81,10 @@ class AppServer {
         });
 
         // API Routes
-        this.app.use('/api/exhibitors', require('./routes/exhibitorRoutes'));
+        this.app.use('/api/exhibitors', require('./routes/exhibitors'));
+        this.app.use('/api/auth/exhibitor', require('./routes/exhibitorAuth'));
         this.app.use('/api/auth', require('./routes/auth'));
+        this.app.use('/api/exhibitorDashboard', require('./routes/exhibitorDashboard'));
         // Add more routes as needed
     }
 
